@@ -1,0 +1,189 @@
+/* ─── Spotify brand color ─── */
+:root {
+  --spotify-green: #1DB954;
+  --spotify-green-dark: #17a349;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* ─── Base ─── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: #111827;
+  color: #f9fafb;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Smooth transitions ─── */
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* ─── Spotify green button ─── */
+.btn-spotify {
+  background-color: var(--spotify-green);
+  color: #000;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-spotify:hover {
+  background-color: var(--spotify-green-dark);
+  transform: scale(1.03);
+}
+
+.btn-spotify:active {
+  transform: scale(0.98);
+}
+
+/* ─── Card hover ─── */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  border-color: #22d3ee44;
+}
+
+/* ─── Skeleton loading ─── */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.skeleton {
+  background: #1f2937;
+  border-radius: 6px;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* ─── Active tab indicator ─── */
+.tab-btn {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.tab-btn.active {
+  color: #22d3ee;
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #22d3ee;
+  border-radius: 2px;
+}
+
+/* ─── Time range buttons ─── */
+.range-btn {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.range-btn.active {
+  background-color: #22d3ee22;
+  color: #22d3ee;
+  border-color: #22d3ee;
+}
+
+/* ─── Popularity bar ─── */
+.popularity-bar-track {
+  background: #374151;
+  border-radius: 99px;
+  overflow: hidden;
+  height: 4px;
+}
+
+.popularity-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--spotify-green), #22d3ee);
+  transition: width 0.6s ease;
+}
+
+/* ─── Avatar ring ─── */
+.avatar-ring {
+  box-shadow: 0 0 0 2px #22d3ee;
+}
+
+/* ─── Fade-in animation for sections ─── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in-up 0.35s ease both;
+}
+
+/* ─── Number badge on rank ─── */
+.rank-badge {
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: #1f2937;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.rank-badge.top-three {
+  background: #22d3ee22;
+  color: #22d3ee;
+}
+
+/* ─── Genre pill ─── */
+.genre-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: #1f2937;
+  color: #9ca3af;
+  border: 1px solid #374151;
+  white-space: nowrap;
+}
+
+/* ─── Section hidden state ─── */
+.section-hidden {
+  display: none !important;
+}
